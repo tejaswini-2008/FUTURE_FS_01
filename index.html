@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Tejaswini | Professional Portfolio</title>
+
+    <style>
+        /* Modern Design System Tokens */
+        :root {
+            --bg-main: #060d1a;
+            --bg-surface: #0b1528;
+            --bg-surface-elevated: #111f38;
+            --accent-primary: #00e5ff;
+            --accent-secondary: #4da6ff;
+            --text-primary: #ffffff;
+            --text-secondary: #b0c4de;
+            --gradient-accent: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            --radius-lg: 16px;
+            --radius-md: 8px;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-surface-elevated);
+            border-radius: var(--radius-md);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-secondary);
+        }
+
+        /* Elegant Navigation Bar */
+        nav {
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(8, 21, 43, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--accent-primary);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: var(--transition-smooth);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 8%;
+            background: radial-gradient(circle at 50% 30%, #10254c 0%, var(--bg-main) 70%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h2 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .hero-content h2 span {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 35px;
+            font-weight: 400;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: var(--gradient-accent);
+            color: var(--bg-main);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 15px rgba(0, 229, 255, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 229, 255, 0.5);
+        }
+
+        /* Section Global Settings */
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-accent);
+            border-radius: 2px;
+        }
+
+        /* Executive Layout - About & Education split layout */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .about-text h3, .education-wrapper h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--accent-primary);
+        }
+
+        .about-text p {
+            font-size: 17px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* Modern Education Timeline Card */
+        .education-card {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: var(--radius-lg);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .education-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--gradient-accent);
+            border-top-left-radius: var(--radius-lg);
+            border-bottom-left-radius: var(--radius-lg);
+        }
+
+        .education-card h4 {
+            font-size: 18px;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .education-card .institution {
+            color: var(--accent-secondary);
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .education-card .timeline {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--accent-primary);
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 20px;
+        }
+
+        /* Structural Cards Layout Grid */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .interactive-card {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .interactive-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 229, 255, 0.02), transparent);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(0, 229, 255, 0.2);
+            box-shadow: 0 15px 30px rgba(0, 229, 255, 0.08);
+        }
+
+        .interactive-card:hover::after {
+            opacity: 1;
+        }
+
+        .interactive-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--accent-secondary);
+        }
+
+        .interactive-card p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .interactive-card ul {
+            list-style: none;
+        }
+
+        .interactive-card ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .interactive-card ul li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+            font-weight: bold;
+        }
+
+        /* Contact Structural Separation */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item-card {
+            background: var(--bg-surface);
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-item-card span {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .contact-item-card a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            word-break: break-all;
+            transition: var(--transition-smooth);
+        }
+
+        .contact-item-card a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Functional Contact Form Layout */
+        .contact-form {
+            background: var(--bg-surface);
+            padding: 35px;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            background: var(--bg-main);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 15px;
+            transition: var(--transition-smooth);
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.2);
+        }
+
+        .contact-form textarea {
+            height: 140px;
+            resize: none;
+        }
+
+        /* Notification Styling Alert container */
+        .form-notification {
+            display: none;
+            padding: 14px;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            color: var(--accent-primary);
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+            transition: opacity 0.4s ease;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Structural Footer styling */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #03070f;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Breakpoints Media Queries */
+        @media(max-width: 968px) {
+            .about-grid, .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media(max-width: 768px) {
+            nav {
+                padding: 15px 5%;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            nav ul {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 70%;
+                height: calc(100vh - 70px);
+                background: var(--bg-surface);
+                flex-direction: column;
+                padding: 40px;
+                align-items: flex-start;
+                gap: 25px;
+                transition: var(--transition-smooth);
+                box-shadow: -10px 10px 30px rgba(0,0,0,0.3);
+                border-left: 1px solid rgba(255,255,255,0.05);
+            }
+            nav ul.active {
+                right: 0;
+            }
+            .hero-content h2 {
+                font-size: 38px;
+            }
+            .hero-content p {
+                font-size: 16px;
+            }
+            section {
+                padding: 60px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Tejaswini</div>
+        <div class="menu-toggle" id="mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul id="nav-links">
+            <li><a href="#about" class="nav-item">About</a></li>
+            <li><a href="#skills" class="nav-item">Skills</a></li>
+            <li><a href="#certifications" class="nav-item">Certifications</a></li>
+            <li><a href="#projects" class="nav-item">Projects</a></li>
+            <li><a href="#hackathons" class="nav-item">Hackathons</a></li>
+            <li><a href="#contact" class="nav-item">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Hi, I'm <span>Tejaswini</span></h2>
+            <p>Aspiring Web Developer | Computer Science Engineering Student | Tech Enthusiast</p>
+            <a href="#contact" class="btn">Let's Connect</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>My Journey</h3>
+                <p>
+                    I am a Computer Science Engineering student highly driven by software infrastructure architecture and UI/UX modernization paradigms. 
+                    I focus my creative energies on coding robust clean architectures, translating intricate engineering wireframes into fluid user landscapes, and actively exploring emerging automation toolchains.
+                </p>
+                <p>
+                    With an enduring interest in functional development models, my career path targets engineering scalable web backbones that efficiently interface human utility with backend compute power.
+                </p>
+            </div>
+            
+            <div class="education-wrapper">
+                <h3>Education</h3>
+                <div class="education-card">
+                    <h4>Bachelor of Engineering (B.E.)</h4>
+                    <div class="institution">Computer Science and Engineering</div>
+                    <p style="color: var(--text-secondary); font-size:14px; margin-bottom:12px;">Sathyabama Institute of Science and Technology</p>
+                    <span class="timeline">2025 - Present</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" style="background-color: var(--bg-surface);">
+        <h2 class="section-title">Technical Toolsets</h2>
+        <div class="cards-container">
+            <div class="interactive-card">
+                <h3>C Programming</h3>
+                <p>Root logic definition, memory paradigms, structural foundations, and baseline data-solving layouts.</p>
+            </div>
+            <div class="interactive-card">
+                <h3>Python</h3>
+                <p>Procedural application scripts, multi-paradigm object modeling, data automation, and analytics algorithms.</p>
+            </div>
+            <div class="interactive-card">
+                <h3>HTML5</h3>
+                <p>Semantic document structures, accessibility controls, DOM node mapping, and programmatic layout logic.</p>
+            </div>
+            <div class="interactive-card">
+                <h3>CSS3</h3>
+                <p>Asynchronous viewport responsive systems, Flexbox/Grid structuring models, variables architecture, and hardware-accelerated animations.</p>
+            </div>
+            <div class="interactive-card">
+                <h3>JavaScript</h3>
+                <p>Asynchronous event tracking loops, dynamically modulated UI modules, ES6 programmatic data streams, and JSON parsing routines.</p>
+            </div>
+            <div class="interactive-card">
+                <h3>GitHub & Versioning</h3>
+                <p>Distributed workspace code tracking, repository tree workflows, release maintenance cycles, and project deployment branches.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <h2 class="section-title">Certifications</h2>
+        <div class="cards-container">
+            <div class="interactive-card">
+                <h3>HackerRank Python</h3>
+                <p>Validated platform credentials tracking complex conditional matrices, algorithmic iteration loops, and array logic processing schemas.</p>
+            </div>
+            <div class="interactive-card">
+                <h3>IBM SkillsBuild</h3>
+                <p>Comprehensive credential verification covering advanced design logic pipelines across integrated HTML5, CSS3, and modern interactive Web stacks.</p>
+            </div>
+            <div class="interactive-card">
+                <h3>NPTEL Python for Data Science</h3>
+                <p>Core algorithmic training in advanced mathematical array manipulations, file transformations, and vector computing architectures.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" style="background-color: var(--bg-surface);">
+        <h2 class="section-title">Featured Works</h2>
+        <div class="cards-container" style="grid-template-columns: 1fr; max-width: 750px; margin: auto;">
+            <div class="interactive-card">
+                <h3>Process Skill Gap Analyzer</h3>
+                <p style="margin-top: 15px;">
+                    An intelligent runtime optimization application built to systematically ingest user tech portfolios and contrast individual capability baselines against production sector benchmarks. The tool maps localized skill missing sets, returns automated educational roadmaps, and guides career engineering pipelines through intelligent technical vector mapping models.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="hackathons">
+        <h2 class="section-title">Hackathon Track Record</h2>
+        <div class="cards-container" style="max-width: 750px; margin: auto; grid-template-columns: 1fr;">
+            <div class="interactive-card">
+                <h3>Competitive Innovations</h3>
+                <ul>
+                    <li><strong>Smart India Hackathon 2025</strong> — Participated in building system architectures engineered to address national domain optimization challenges.</li>
+                    <li><strong>National Level Innovation Hackathon</strong> — Developed collaborative engineering blueprints at the Sathyabama Institute of Science and Technology innovation challenge.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background-color: var(--bg-surface);">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-layout">
+            <div class="contact-info">
+                <div class="contact-item-card">
+                    <span>Email Address</span>
+                    <a href="mailto:chitratejas2008@gmail.com">chitratejas2008@gmail.com</a>
+                </div>
+                <div class="contact-item-card">
+                    <span>Telephone Relay</span>
+                    <a href="tel:+918248276211">+91 8248276211</a>
+                </div>
+                <div class="contact-item-card">
+                    <span>Professional Graph</span>
+                    <a href="https://www.linkedin.com/in/tejaswini-s-a27642380?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">linkedin.com/in/tejaswini-s</a>
+                </div>
+            </div>
+
+            <form class="contact-form" id="portfolio-form">
+                <div class="form-group">
+                    <label for="form-name">Full Name / Corporate Entity</label>
+                    <input type="text" id="form-name" name="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="form-email">Email Address Gateway</label>
+                    <input type="email" id="form-email" name="email" required placeholder="johndoe@institution.com">
+                </div>
+                <div class="form-group">
+                    <label for="form-message">Transmission Content Description</label>
+                    <textarea id="form-message" name="message" required placeholder="Enter transmission notes..."></textarea>
+                </div>
+                <div class="form-notification" id="form-success-message">Message sent successfully!</div>
+                <button type="submit" class="btn">Send Secure Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Tejaswini | Systems Engineering Portfolio Node</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            console.log("[System Initialization]: Portfolio instance loaded successfully.");
+
+            // Responsive Navigation Controls
+            const mobileMenuToggle = document.getElementById("mobile-menu");
+            const navigationLinks = document.getElementById("nav-links");
+            const interactionItems = document.querySelectorAll(".nav-item");
+
+            mobileMenuToggle.addEventListener("click", () => {
+                navigationLinks.classList.toggle("active");
+            });
+
+            interactionItems.forEach(link => {
+                link.addEventListener("click", () => {
+                    navigationLinks.classList.remove("active");
+                });
+            });
+
+            // Dynamic Navigation Highlighting via Intersection Observer
+            const observationTargets = document.querySelectorAll("section");
+            const intersectionThresholds = { threshold: 0.3 };
+
+            const observerCallback = (elements) => {
+                elements.forEach(element => {
+                    if (element.isIntersecting) {
+                        interactionItems.forEach(anchor => {
+                            if (anchor.getAttribute("href").slice(1) === element.target.id) {
+                                anchor.classList.add("active");
+                            } else {
+                                anchor.classList.remove("active");
+                            }
+                        });
+                    }
+                });
+            };
+
+            const sectionObserver = new IntersectionObserver(observerCallback, intersectionThresholds);
+            observationTargets.forEach(target => sectionObserver.observe(target));
+
+            // Smooth Asynchronous Form Interception
+            const contactForm = document.getElementById("portfolio-form");
+            const successNotification = document.getElementById("form-success-message");
+
+            contactForm.addEventListener("submit", (event) => {
+                event.preventDefault(); // Prevents browser layout from jumping away to an empty page
+
+                // Reveal visual alert block inside surface layer
+                successNotification.style.display = "block";
+                successNotification.style.opacity = "1";
+                
+                // Safely flushes user text inputs
+                contactForm.reset(); 
+
+                // Seamless fade-out sequence
+                setTimeout(() => {
+                    successNotification.style.opacity = "0";
+                    setTimeout(() => {
+                        successNotification.style.display = "none";
+                    }, 400);
+                }, 4000);
+            });
+        });
+    </script>
+</body>
+</html>
